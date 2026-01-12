@@ -1,0 +1,33 @@
+
+networks:
+  inception:
+    name: inception
+    driver: bridge
+  
+volumes:
+  mariadb:
+    name: mariadb
+    driver: local
+    driver_opts:
+      device: /home/dikhalil/data/mariadb
+      type: none
+      o: bind
+
+  wordpress:
+    name: wordpress
+    driver: local
+    driver_opts:
+        device: /home/dikhalil/data/wordpress
+        type: none
+        o: bind
+
+services:
+  mariadb:
+    container_name: mariadb
+    build: ./requirements/mariadb
+    networks:
+      - inception
+    restart: always
+    volumes:
+      - mariadb:/var/lib/mysql
+
