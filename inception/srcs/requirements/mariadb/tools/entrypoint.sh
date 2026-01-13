@@ -1,23 +1,24 @@
 #!/bin/sh
 
-export DB_NAME=${DB_NAME:-wordpress};
-export DB_USER=${DB_USER:dikhalil};
-export DB_ROOT_PASSWORD=123456789;
-export DB_PASSWORD=987654321
-# export DB_ROOT_PASSWORD=$(cat /secrets/db_root_password.txt)  
-# export DB_PASSWORD=$(cat /secrets/db_password.txt)          
-mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
-mysqld_safe --user=mysql &
+DB_ROOT_PASSWORD=$(cat "$DB_ROOT_PASSWORD_FILE")
+DB_PASSWORD=$(cat "$DB_PASSWORD_FILE")
 
 if [ ! -d "/var/lib/mysql/mysql" ]; then
-    mariadb <<EOF
-CREATE DATABASE IF NOT EXISTS wordpress;
-CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY '$DB_PASSWORD';
-CREATE USER IF NOT EXISTS 'wp_user'@'localhost' IDENTIFIED BY '$DB_PASSWORD';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'localhost';
+    mysql_install_db --user=mysql --datadir=/var/lib/mysql
+    mysqld --user=mysql --datadir=/var/lib/mysql --skip-networking &
+    
+    until mysqladmin ping --silent; do
+        sleep 1
+    done
+    
+    mysql <<EOF
+ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';
+CREATE DATABASE IF NOT EXISTS ${DB_NAME};
+CREATE USER IF NOT EXISTS '${DB_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';
+GRANT ALL PRIVILEGES ON ${DB_NAME}.* TO '${DB_USER}'@'%';
 FLUSH PRIVILEGES;
 EOF
+    mysqladmin -u root -p"${DB_ROOT_PASSWORD}" shutdown    
 fi
-killall mysqld_safe
+
 exec "$@"
