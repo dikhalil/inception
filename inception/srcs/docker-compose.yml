@@ -77,8 +77,8 @@ services:
       WP_USER_EMAIL: ${WP_USER_EMAIL}
 
   nginx:
-    build: ./requirements/nginx
     container_name: nginx
+    build: ./requirements/nginx
     restart: always
     networks:
       - inception

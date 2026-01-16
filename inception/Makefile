@@ -1,47 +1,35 @@
-.PHONY: all build up down logs clean help
+NAME = inception
 
-all: build up
+COMPOSE = docker compose -f srcs/docker-compose.yml
 
-build:
-	@echo "Building Docker images..."
-	@cd srcs && docker compose build
+all: up
 
 up:
-	@echo "Starting containers..."
-	@cd srcs && docker compose up -d
+	$(COMPOSE) up -d --build
 
 down:
-	@echo "Stopping containers..."
-	@cd srcs && docker compose down
+	$(COMPOSE) down
+
+start:
+	$(COMPOSE) start
+
+stop:
+	$(COMPOSE) stop
+
+restart: down up
+
+status:
+	$(COMPOSE) ps
 
 logs:
-	@cd srcs && docker compose logs -f
-
-logs-mariadb:
-	@docker logs -f mariadb
-
-logs-wordpress:
-	@docker logs -f wordpress
-
-logs-nginx:
-	@docker logs -f nginx
+	$(COMPOSE) logs
 
 clean:
-	@echo "Cleaning up containers and volumes..."
-	@cd srcs && docker compose down
-	@sudo rm -rf ~/data/mariadb/* ~/data/wordpress/*
+	$(COMPOSE) down -v
 
-re: clean build up
+fclean: clean
+	docker system prune -af
 
-help:
-	@echo "Inception project commands:"
-	@echo "  make build         - Build Docker images"
-	@echo "  make up            - Start all containers"
-	@echo "  make down          - Stop all containers"
-	@echo "  make logs          - View all container logs"
-	@echo "  make logs-mariadb  - View MariaDB logs"
-	@echo "  make logs-wordpress- View WordPress logs"
-	@echo "  make logs-nginx    - View Nginx logs"
-	@echo "  make clean         - Remove containers and data"
-	@echo "  make re            - Clean and rebuild"
-	@echo "  make all           - Build and start"
+re: fclean all
+
+.PHONY: all up down start stop restart status logs clean fclean re

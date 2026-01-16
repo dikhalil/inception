@@ -2,7 +2,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y \
     php php-fpm php-mysql \
-    php-cli php-curl php-mbstring php-xml php-zip \
+    php-cli php-mbstring \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

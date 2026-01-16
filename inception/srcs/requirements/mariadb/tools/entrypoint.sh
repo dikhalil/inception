@@ -11,7 +11,7 @@ if [ ! -d "/var/lib/mysql/mysql" ]; then
         sleep 1
     done
     
-    mysql <<EOF
+    mysql << EOF
 ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';
 CREATE DATABASE IF NOT EXISTS ${DB_NAME};
 CREATE USER IF NOT EXISTS '${DB_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';
