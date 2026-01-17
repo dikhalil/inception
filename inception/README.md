@@ -6,16 +6,16 @@ This project shows a small web stack using Docker Compose: Nginx, MariaDB, and W
 The main goal is to learn how to run these services in containers and keep passwords safe.
 
 ## What is in this project:
-    - srcs/: docker-compose.yml, Dockerfiles, and tools/ scripts to set up containers.
-    - secrets/: small files with passwords. Check them before running the project.
+- srcs/: docker-compose.yml, Dockerfiles, and tools/ scripts to set up containers.
+- secrets/: small files with passwords. Check them before running the project.
 
 ## Main design ideas:
-    - One container per service. This makes it easier to fix problems.
-    - docker-compose to run all containers with one command.
-    - Scripts in srcs/*/tools/ help first-time setup (create databases, generate SSL, etc.).
+- One container per service. This makes it easier to fix problems.
+- docker-compose to run all containers with one command.
+- Scripts in srcs/*/tools/ help first-time setup (create databases, generate SSL, etc.).
 
 ## Why Docker:
-    - Docker makes it easy to run the same setup on different computers.
+- Docker makes it easy to run the same setup on different computers.
 
 ## comparison:
 | Topic                     | Option 1                  | Option 2                  | Difference / Notes                                                                 |
@@ -29,14 +29,17 @@ The main goal is to learn how to run these services in containers and keep passw
 # Instructions
 
 ## 1. Install docker and docker-compose.
-
 ## 2. From project root, run:
-###    - make
+```bash
+make
+```
 ## 3. Look in secrets/ for passwords.
 ## 4. Open your browser and go to the URL in .env (WP_URL) or https://login.42.fr.
-###    - You will see WordPress running.
+- You will see WordPress running.
 ## 5. To stop and remove containers:
-###    - make down
+```bash
+make down
+```
 
 # Resources
 - Official Docker docs: https://docs.docker.com
