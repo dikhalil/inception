@@ -85,7 +85,7 @@ services:
     depends_on:
       - wordpress
     ports:
-      - "443:443"
+      - "8080:443"
     volumes:
       - wordpress:/var/www/html
     environment:

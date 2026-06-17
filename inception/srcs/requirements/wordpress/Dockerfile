@@ -3,6 +3,7 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y \
     php php-fpm php-mysql \
     php-cli php-mbstring \
+    mariadb-client \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

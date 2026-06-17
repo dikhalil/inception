@@ -2,6 +2,12 @@
 
 cd /var/www/html
 
+echo "Waiting for database to be ready..."
+until mysql -h "$WP_HOST" -u "$DB_USER" -p"$(cat $DB_PASSWORD_FILE)" -e "SELECT 1" > /dev/null 2>&1; do
+    sleep 2
+done
+echo "Database is ready."
+
 if [ ! -f "wp-settings.php" ]; then
     wp core download --allow-root --quiet
 fi
@@ -37,5 +43,7 @@ if ! wp core is-installed --allow-root; then
             --quiet || true
     fi
 fi
+
+chown -R www-data:www-data /var/www/html
 
 exec "$@"
