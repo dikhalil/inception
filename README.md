@@ -1,6 +1,6 @@
 # Inception
 
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![NGINX](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![Alpine Linux](https://img.shields.io/badge/Alpine_Linux-%230D597F.svg?style=for-the-badge&logo=alpine-linux&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![NGINX](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 
 > *"This document is a system administration related exercise."*
 
@@ -62,7 +62,7 @@ To build and run this project, you need the following tools installed on your ho
    ```
 
 4. **Access the website:**
-   Open your favorite browser and navigate to `https://dikhalil.42.fr`. 
+   Open your browser and navigate to `https://dikhalil.42.fr:8080`.
    *(Note: Since the SSL certificate is self-signed, you will need to accept the security warning in your browser).*
 
 ## 🛠️ Makefile Commands
@@ -83,7 +83,7 @@ A `Makefile` is provided at the root of the `inception` folder to easily manage 
 
 ## 🔒 Security Implementations
 
-- **Explicit Image Versions**: All base Dockerfiles use explicit versions (e.g., `alpine:3.18` or `debian:bullseye`) to ensure reproducible builds.
+- **Explicit Image Versions**: All base Dockerfiles use explicit versions (`debian:bookworm-slim`) to ensure reproducible builds.
 - **Secure Connections**: NGINX is configured to enforce HTTPS and only allows TLSv1.2 and TLSv1.3 protocols.
 - **Docker Secrets**: Sensitive data, such as database passwords and WordPress administrator credentials, are securely managed and injected into the containers using Docker Secrets rather than exposing them through plain-text environment variables.
 - **No Root Services**: Wherever possible, processes within the containers run under dedicated non-root users.
